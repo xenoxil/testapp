@@ -1,25 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+const useAppState = () => {
+  const [count, setCount] = useState(0);
+  return { count, setCount };
+};
+
+const Main = ({ count, add, resetComponent }) => {
+  console.log("renderMain");
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 10 }}>
+      <p>{count}</p>
+      <button onClick={add}>Add</button>
+      <div>{resetComponent}</div>
     </div>
   );
-}
+};
+const ResetComponent = ({ reset }) => {
+  console.log("renderReset");
+  return <button onClick={reset}>Reset</button>;
+};
 
-export default App;
+export default function App() {
+  const { count, setCount } = useAppState();
+
+  const addCount = () => setCount((prev) => prev + 1);
+
+  const reset = () => setCount(0);
+
+  console.log("renderApp");
+
+  return (
+    <Main
+      count={count}
+      add={addCount}
+      resetComponent={<ResetComponent reset={reset} />}
+    />
+  );
+}
