@@ -1,23 +1,22 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 
 const useAppState = () => {
   const [count, setCount] = useState(0);
   return { count, setCount };
 };
 
-const Main = ({ count, add, resetComponent }) => {
+const Main = memo(({ add, resetComponent }) => {
   console.log("renderMain");
   return (
     <div style={{ padding: 10 }}>
-      <p>{count}</p>
       <button onClick={add}>Add</button>
       <div>{resetComponent}</div>
     </div>
   );
-};
-const ResetComponent = ({ reset }) => {
+});
+const ResetComponent = ({ count, reset }) => {
   console.log("renderReset");
-  return <button onClick={reset}>Reset</button>;
+  return <button onClick={reset}>{`${count} Reset`}</button>;
 };
 
 export default function App() {
@@ -33,7 +32,7 @@ export default function App() {
     <Main
       count={count}
       add={addCount}
-      resetComponent={<ResetComponent reset={reset} />}
+      resetComponent={<ResetComponent count={count} reset={reset} />}
     />
   );
 }
